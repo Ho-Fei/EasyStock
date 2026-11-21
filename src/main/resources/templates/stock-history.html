@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EasyStock | Stock History</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="main-content">
+
+        <div class="mb-4">
+            <h2>Stock History</h2>
+            <p class="text-muted">
+                Track inventory additions and removals over time.
+            </p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3">
+                    <h6 class="text-muted">Total Stock Movements</h6>
+                    <h3>26</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3">
+                    <h6 class="text-muted">Stock Added</h6>
+                    <h3 class="text-success">120 Units</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3">
+                    <h6 class="text-muted">Stock Removed</h6>
+                    <h3 class="text-danger">45 Units</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Stock Movement Table -->
+        <div class="card border-0 shadow-sm p-4">
+
+            <h5 class="mb-3">Recent Stock Movements</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Movement ID</th>
+                            <th>Product</th>
+                            <th>Movement Type</th>
+                            <th>Quantity</th>
+                            <th>Warehouse</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>SM-001</td>
+                            <td>Wireless Mouse</td>
+                            <td>
+                                <span class="badge bg-success">IN</span>
+                            </td>
+                            <td>+20</td>
+                            <td>Main Warehouse</td>
+                            <td>Today</td>
+                        </tr>
+
+                        <tr>
+                            <td>SM-002</td>
+                            <td>Keyboard</td>
+                            <td>
+                                <span class="badge bg-danger">OUT</span>
+                            </td>
+                            <td>-5</td>
+                            <td>North Storage</td>
+                            <td>Yesterday</td>
+                        </tr>
+
+                        <tr>
+                            <td>SM-003</td>
+                            <td>USB Cable</td>
+                            <td>
+                                <span class="badge bg-success">IN</span>
+                            </td>
+                            <td>+15</td>
+                            <td>Main Warehouse</td>
+                            <td>Yesterday</td>
+                        </tr>
+
+                        <tr>
+                            <td>SM-004</td>
+                            <td>Monitor</td>
+                            <td>
+                                <span class="badge bg-danger">OUT</span>
+                            </td>
+                            <td>-10</td>
+                            <td>East Distribution</td>
+                            <td>2 days ago</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

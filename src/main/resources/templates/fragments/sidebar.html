@@ -1,0 +1,33 @@
+
+<aside class="sidebar" th:fragment="sidebar">
+    <div class="sidebar-brand">
+        <h3>EasyStock</h3>
+        <span>WAREHOUSE SYSTEM</span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a th:href="@{/}" class="nav-link">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a th:href="@{/products}" class="nav-link">
+            <span>▤</span> Products
+        </a>
+
+        <a th:href="@{/brands}" class="nav-link">
+            <span>🏷</span> Brands
+        </a>
+
+        <a th:href="@{/products/add}" class="nav-link">
+            <span>＋</span> Add Product
+        </a>
+
+        <a th:href="@{/warehouses}" class="nav-link">
+            <span>▣</span> Warehouses
+        </a>
+
+        <a th:href="@{/stock-history}" class="nav-link">
+            <span>◷</span> Stock History
+        </a>
+    </nav>
+</aside>
