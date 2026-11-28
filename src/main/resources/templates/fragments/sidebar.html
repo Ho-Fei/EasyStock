@@ -1,33 +1,76 @@
 
-<aside class="sidebar" th:fragment="sidebar">
+<aside class="sidebar"
+       th:fragment="sidebar"
+       xmlns:th="http://www.thymeleaf.org"
+       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
     <div class="sidebar-brand">
         <h3>EasyStock</h3>
         <span>WAREHOUSE SYSTEM</span>
     </div>
 
     <nav class="sidebar-nav">
+
         <a th:href="@{/}" class="nav-link">
             <span>▦</span> Dashboard
         </a>
 
-        <a th:href="@{/products}" class="nav-link">
+        <!-- Authenticated users -->
+        <a sec:authorize="isAuthenticated()"
+           th:href="@{/products}" class="nav-link">
             <span>▤</span> Products
         </a>
 
-        <a th:href="@{/brands}" class="nav-link">
+        <a sec:authorize="hasAnyRole('ADMIN', 'STAFF')"
+           th:href="@{/brands}" class="nav-link">
             <span>🏷</span> Brands
         </a>
 
-        <a th:href="@{/products/add}" class="nav-link">
+        <a sec:authorize="hasAnyRole('ADMIN', 'STAFF')"
+           th:href="@{/products/add}" class="nav-link">
             <span>＋</span> Add Product
         </a>
 
-        <a th:href="@{/warehouses}" class="nav-link">
+        <a sec:authorize="isAuthenticated()"
+           th:href="@{/warehouses}" class="nav-link">
             <span>▣</span> Warehouses
         </a>
 
-        <a th:href="@{/stock-history}" class="nav-link">
+        <a sec:authorize="isAuthenticated()"
+           th:href="@{/stock-history}" class="nav-link">
             <span>◷</span> Stock History
         </a>
+
+        <a sec:authorize="hasRole('ADMIN')"
+           th:href="@{/admin}" class="nav-link">
+            <span>⚙</span> Admin Panel
+        </a>
+
+        <!-- Login for visitors -->
+        <a sec:authorize="isAnonymous()"
+           th:href="@{/login}" class="nav-link">
+            <span>⇥</span> Login
+        </a>
+
     </nav>
+
+    <!-- Logged-in User Information -->
+    <div sec:authorize="isAuthenticated()" class="sidebar-user">
+        <div class="user-icon">👤</div>
+
+        <div class="user-details">
+            <strong sec:authentication="principal.fullName">User Name</strong>
+            <span sec:authentication="principal.role">VIEWER</span>
+        </div>
+    </div>
+
+    <!-- Logout -->
+    <div sec:authorize="isAuthenticated()" class="sidebar-logout">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-button">
+                <span>⇥</span> Logout
+            </button>
+        </form>
+    </div>
+
 </aside>

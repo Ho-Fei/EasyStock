@@ -16,12 +16,16 @@ body {
     min-height: 100vh;
 }
 
+/* Sidebar */
 .sidebar {
     width: 240px;
     background-color: #153e43;
     color: white;
     padding: 25px 15px;
     flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
 }
 
 .sidebar-brand {
@@ -38,6 +42,7 @@ body {
     color: #b5cbcd;
 }
 
+/* Sidebar Navigation */
 .sidebar-nav {
     display: flex;
     flex-direction: column;
@@ -60,12 +65,50 @@ body {
     color: white;
 }
 
+/* Logout */
+.sidebar-logout {
+    margin-top: auto;
+    padding: 15px 0 0;
+}
+
+.sidebar-logout form {
+    width: 100%;
+}
+
+.sidebar-logout .logout-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+
+    background-color: transparent;
+    color: #d5e2e3;
+
+    text-align: left;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: inherit;
+
+    cursor: pointer;
+}
+
+.sidebar-logout .logout-button:hover {
+    background-color: #28666d;
+    color: white;
+}
+
+/* Main Content */
 .main-content {
     flex: 1;
     padding: 35px;
     min-width: 0;
 }
 
+/* Responsive Layout */
 @media (max-width: 768px) {
     .app-layout {
         flex-direction: column;
@@ -78,4 +121,36 @@ body {
     .main-content {
         padding: 20px;
     }
+}
+
+/* Logged-in User Information */
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 10px;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-icon {
+    font-size: 25px;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.user-details strong {
+    font-size: 14px;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.user-details span {
+    font-size: 11px;
+    color: #b5cbcd;
+    margin-top: 3px;
 }
